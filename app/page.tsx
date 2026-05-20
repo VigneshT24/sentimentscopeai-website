@@ -1,9 +1,25 @@
+"use client";
 import { Button } from "@/components/ui/button"
 import { TerminalWindow } from "@/components/terminal-window"
 import Link from "next/link"
+import { useRef } from 'react';
 import { Package, Github, Shield, BarChart3, Cpu, Linkedin } from "lucide-react"
 
+
 export default function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleVideoEnded = () => {
+    // 3000 milliseconds = 3 seconds of frozen frame
+    setTimeout(() => {
+      if (videoRef.current) {
+        // Reset the video and play it again
+        videoRef.current.currentTime = 0;
+        videoRef.current.play();
+      }
+    }, 3000); 
+  };
+
   return (
     <main className="min-h-screen bg-background">
       {/* Navigation */}
@@ -20,6 +36,7 @@ export default function Home() {
             <div className="hidden md:flex items-center gap-8">
               <a href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Features</a>
               <a href="#quickstart" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Quickstart</a>
+              <a href="#exampleuse" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Example</a>
               <a href="#credits" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Credits</a>
               <a 
                 href="https://github.com/VigneshT24/SentimentScopeAI" 
@@ -101,7 +118,7 @@ export default function Home() {
       <section id="features" className="py-20 border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-foreground"><span className="text-[#5964eb]">SentimentScopeAI</span> is built for speed & convenience</h2>
+            <h2 className="text-3xl font-bold text-foreground">SentimentScopeAI is built for speed & convenience</h2>
             <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
               Zero cloud latency. Zero infrastructure headaches. 
               Process thousands of reviews natively on your own hardware with a simple, drop-in Python package.
@@ -149,7 +166,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl font-bold text-foreground mb-4">
-                <span className="text-[#5964eb]">Simple </span>CLI, <span className="text-[#5964eb]">Powerful </span>Results
+                Simple CLI, Powerful Results
               </h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 Get started with just a few lines of Python. Our intuitive CLI makes it easy to analyze reviews and extract important insights.
@@ -195,6 +212,55 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Example-Use Section */}
+      <section id="exampleuse" className="py-20 border-t border-border">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          {/* Section Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-foreground">
+              See SentimentScopeAI in Action
+            </h2>
+            <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
+              Still on the fence? Watch the terminal process raw reviews in real-time so you can see exactly what you'll get before you install.
+            </p>
+          </div>
+
+          {/* Video Player Wrapper */}
+          <div className="relative max-w-[850px] mx-auto rounded-xl border border-border bg-card shadow-2xl overflow-hidden group">
+            
+            {/* Fake macOS window header */}
+            <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
+              <div className="flex gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                <div className="w-3 h-3 rounded-full bg-green-500/80" />
+              </div>
+              <span className="ml-2 text-xs text-muted-foreground font-mono">Terminal - Bash</span>
+            </div>
+
+            {/* The Auto-playing Video */}
+            <video 
+              ref={videoRef}
+              src="/demo.mp4" 
+              autoPlay 
+              muted 
+              playsInline
+              onEnded={handleVideoEnded}
+              /* 2. REMOVED h-auto. ADDED an aspect ratio and object-cover object-left-top */
+              className="w-full aspect-[4/3] object-cover object-left-top opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+            />
+          </div>
+            {/* Notice About Video */}
+            <div className="max-w-[850px] mx-auto mt-3 pl-1">
+            <p className="text-xs text-muted-foreground text-left leading-relaxed">
+              <span className="font-semibold">Transparency & Full Disclosure:</span> Recorded on an integrated Intel Arc GPU (XPU) device. Real-time processing speeds will vary based on your local hardware capabilities (e.g., NVIDIA CUDA setups will yield faster speeds). This demonstration processed a curated sample of 50 reviews, and
+              the video was sped-up by 10x (the real process time was 1 minute and 16 seconds). As of now, the hardware acceleration is only supported on Intel and NVIDIA GPUs; support to AMD GPUs or other devices will be added in the future.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Credits Section */}
       <section id="credits" className="py-20 border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -203,7 +269,7 @@ export default function Home() {
             {/* Left Column - Bio & Links */}
             <div>
               <h2 className="text-3xl font-bold text-foreground mb-4">
-                Built by <span className="text-[#5964eb]">Vignesh Thondikulam</span>
+                Built by Vignesh Thondikulam
               </h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 I am a Robotics major specializing in artificial intelligence and natural language processing. SentimentScopeAI was built to give developers a secure, hardware-accelerated CLI alternative to expensive cloud APIs.
@@ -249,7 +315,7 @@ export default function Home() {
         </div>
       </section>
 
-{/* Footer */}
+      {/* Footer */}
       <footer className="border-t border-border py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
