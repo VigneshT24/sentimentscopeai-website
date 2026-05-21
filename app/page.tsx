@@ -348,7 +348,7 @@ export default function Home() {
                             <span className="text-muted-foreground/50"># Pass a JSON file, company name, and service name</span>{"\n"}
                             analyzer = SentimentScopeAI(<span className="text-green-400/90">{'"reviews.json"'}</span>, <span className="text-green-400/90">{'"X"'}</span>, <span className="text-green-400/90">{'"Y"'}</span>){"\n\n"}
                             <span className="text-muted-foreground/50"># Load your reviews from Yelp if needed</span>{"\n"}
-                            analyzer.import_yelp(<span className="text-green-400/90">{'"yelp.com/biz/company"'}</span>){"\n\n"}
+                            analyzer.import_yelp_reviews(<span className="text-green-400/90">{'"yelp.com/biz/company"'}</span>){"\n\n"}
                             <span className="text-muted-foreground/50"># Generate the summary</span>{"\n"}
                             print(analyzer.generate_summary(batch_size=8))
                           </code>
