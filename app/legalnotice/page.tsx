@@ -23,10 +23,10 @@ export default function NoticePage() {
           
           <h2 className="text-xl font-semibold mb-4 text-foreground">1. Data Privacy & Local Processing</h2>
           <p className="text-muted-foreground mb-8 leading-relaxed">
-            This software program utilizes pre-trained Pytorch and HuggingFace Flan-T5 models to process and categorize various sentiments
-            presented in customer reviews, in addition to following a two-pass self verification framework. The utilization of these different models 
-            are to ensure that sentiment is properly analyzed from each customer review, with high accuracy in mind. As a result, any data from your local JSON
-            file is not stored by this program after its runtime, nor is it used to train any models.
+            This software program utilizes two pre-trained models to process and categorize various sentiments
+            presented in customer reviews: a Pytorch and a HuggingFace Flan-T5 model. Additionally, a two-pass self verification framework (also known as "generate-and-verify") is also implemented. The utilization of these two models 
+            and a framework are to ensure that sentiment is properly analyzed from each customer review, with high accuracy in mind. Due to the nature of pre-trained models, any data from your local JSON
+            file is not stored by this program after its runtime, nor will it be used to train any models.
 
           </p>
 
