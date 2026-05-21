@@ -8,10 +8,8 @@ import { Package, Github, Shield, BarChart3, Cpu, Linkedin } from "lucide-react"
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const handleVideoEnded = () => {
-    // 3000 milliseconds = 3 seconds of frozen frame
     setTimeout(() => {
       if (videoRef.current) {
-        // Reset the video and play it again
         videoRef.current.currentTime = 0;
         videoRef.current.play();
       }
