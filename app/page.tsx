@@ -22,14 +22,17 @@ export default function Home() {
   const [copiedStep, setCopiedStep] = useState<number | null>(null); 
   const [copiedCode, setCopiedCode] = useState(false);       
 
-  // Updated to Arrays!
+
+  // Updated to include the clean uninstall step for GPU environments
   const installCommands = {
     intel: [
+      "pip uninstall torch torchvision torchaudio -y",
       "pip install torch==2.8.0 intel-extension-for-pytorch==2.8.10+xpu --extra-index-url https://pytorch-extension.intel.com/release-whl/stable/xpu/us/",
       "pip install sentimentscopeai"
     ],
     nvidia: [
-      "pip install torch --index-url https://download.pytorch.org/whl/cu121",
+      "pip uninstall torch torchvision torchaudio -y",
+      "# Defaults to cu118 (Safest). Swap to cu121 for newer drivers.\npip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118",
       "pip install sentimentscopeai"
     ],
     cpu: [
@@ -267,7 +270,7 @@ export default function Home() {
                       >
                         <div>
                           <div className="text-gray-200">NVIDIA GPU (CUDA)</div>
-                          <div className="text-[11px] text-muted-foreground mt-1">Standard CUDA 12.1 installation</div>
+                          <div className="text-[11px] text-muted-foreground mt-1">Standard CUDA installation</div>
                         </div>
                         <span className="text-white/40 group-hover:text-white transition-colors transform translate-x-[-5px] group-hover:translate-x-0 duration-300">→</span>
                       </button>
@@ -298,7 +301,7 @@ export default function Home() {
 
                   {/* --- SLIDE 2: INSTALL COMMANDS --- */}
                   <div className="w-full shrink-0 h-full p-6 flex flex-col">
-                    <div className="text-muted-foreground/60 mb-4 text-xs uppercase tracking-wider"># 02. Install via pip, paste each line sequentially</div>
+                    <div className="text-muted-foreground/60 mb-4 text-xs uppercase tracking-wider"># 02. Install via pip, paste each line to the terminal sequentially</div>
                     
                     {/* Loops through the array and creates a box for each step */}
                     <div className="mt-2 mb-auto space-y-4 overflow-y-auto pr-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
