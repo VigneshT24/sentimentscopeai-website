@@ -45,7 +45,7 @@ export default function Home() {
   analyzer = SentimentScopeAI("reviews.json", "X", "Y")
 
   # Load your reviews from Yelp if needed
-  analyzer.import_yelp("yelp.com/biz/company")
+  analyzer.import_yelp_reviews("yelp.com/biz/company")
 
   # Generate the summary
   print(analyzer.generate_summary(batch_size=8))`;
