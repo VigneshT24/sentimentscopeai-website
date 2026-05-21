@@ -1,14 +1,12 @@
 "use client";
-import { Button } from "@/components/ui/button"
-import { TerminalWindow } from "@/components/terminal-window"
-import Link from "next/link"
-import { useRef } from 'react';
-import { Package, Github, Shield, BarChart3, Cpu, Linkedin } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
+import { useRef, useState } from 'react';
+import { Package, Github, Shield, BarChart3, Cpu, Linkedin } from "lucide-react"
 
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
-
   const handleVideoEnded = () => {
     // 3000 milliseconds = 3 seconds of frozen frame
     setTimeout(() => {
@@ -20,8 +18,48 @@ export default function Home() {
     }, 3000); 
   };
 
+
+  const [step, setStep] = useState(1);
+  const [hardware, setHardware] = useState<'intel' | 'nvidia' | 'cpu'>('intel');
+  const [copiedStep, setCopiedStep] = useState<number | null>(null); 
+  const [copiedCode, setCopiedCode] = useState(false);       
+
+  // Updated to Arrays!
+  const installCommands = {
+    intel: [
+      "pip install torch==2.8.0 intel-extension-for-pytorch==2.8.10+xpu --extra-index-url https://pytorch-extension.intel.com/release-whl/stable/xpu/us/",
+      "pip install sentimentscopeai"
+    ],
+    nvidia: [
+      "pip install torch --index-url https://download.pytorch.org/whl/cu121",
+      "pip install sentimentscopeai"
+    ],
+    cpu: [
+      "pip install sentimentscopeai"
+    ]
+  };
+
+  const starterCode = `from sentimentscopeai import SentimentScopeAI
+
+  # Pass a JSON file, company name, and service name
+  analyzer = SentimentScopeAI("reviews.json", "X", "Y")
+
+  # Load your reviews from Yelp if needed
+  analyzer.import_yelp("yelp.com/biz/company")
+
+  # Generate the summary
+  print(analyzer.generate_summary(batch_size=8))`;
+
+  // Handler for Slide 3
+  const handleCopyCode = () => {
+    navigator.clipboard.writeText(starterCode);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2000);
+  };
+
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background text-foreground selection:bg-primary/30">
+      
       {/* Navigation */}
       <nav className="border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -30,7 +68,7 @@ export default function Home() {
               <img 
                 src="/ssai_website_logo.png" 
                 alt="SentimentScopeAI Logo" 
-                className="h-17 w-auto object-contain" 
+                className="h-16 w-auto object-contain" 
               />
             </div>
             <div className="hidden md:flex items-center gap-8">
@@ -58,6 +96,7 @@ export default function Home() {
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 relative">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            
             {/* Left Content */}
             <div className="text-left">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight tracking-tight text-balance">
@@ -70,46 +109,48 @@ export default function Home() {
 
               {/* CTA Buttons */}
               <div className="mt-8 flex flex-wrap gap-4">
-                
-                {/* PyPI Link Wrapper */}
-                <a href="https://pypi.org/project/sentimentscopeai/" target="_blank" rel="noopener noreferrer">
-                  <Button 
-                    size="lg" 
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6"
-                  >
+                <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
+                  <a href="https://pypi.org/project/sentimentscopeai/" target="_blank" rel="noopener noreferrer">
                     <Package className="w-4 h-4 mr-2" />
                     Install via PyPI
-                  </Button>
-                </a>
+                  </a>
+                </Button>
 
-                {/* GitHub Link Wrapper */}
-                <a href="https://github.com/VigneshT24/SentimentScopeAI" target="_blank" rel="noopener noreferrer">
-                  <Button 
-                    size="lg"
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6"
-                  >
+                <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
+                  <a href="https://github.com/VigneshT24/SentimentScopeAI" target="_blank" rel="noopener noreferrer">
                     <Github className="w-4 h-4 mr-2" />
                     View on GitHub
-                  </Button>
-                </a>
-                
+                  </a>
+                </Button>
               </div>
             </div>
 
-            {/* Right Content - Terminal */}
-            <div className="lg:pl-8 flex justify-center lg:justify-end">
-              {/* The scale-110 makes it 10% bigger, scale-125 makes it 25% bigger */}
-              <div className="relative scale-110 md:scale-200 transform origin-center lg:origin-right">
+            {/* Right Content - The Ambient AI Core (Custom Indigo #5964eb) */}
+            <div className="lg:pl-8 flex justify-center lg:justify-end items-center w-full min-h-[400px] lg:min-h-[500px]">
+              <div className="relative w-96 h-96 md:w-[500px] md:h-[500px] flex items-center justify-center">
                 
-                {/* Glow Effect */}
-                <div className="absolute -inset-6 bg-[#5964eb]/30 rounded-2xl blur-3xl opacity-60 pointer-events-none" />
-                
-                <TerminalWindow 
-                  command="pip install sentimentscopeai" 
-                  title="Terminal"
-                />
+                {/* The Breathing/Pulsating Wrapper */}
+                <div className="absolute inset-0 flex items-center justify-center animate-pulse" style={{ animationDuration: '6s' }}>
+                  
+                  {/* Outer Layer - Slow Spin */}
+                  <div 
+                    className="absolute inset-0 rounded-full blur-[100px] opacity-40 animate-[spin_20s_linear_infinite]"
+                    style={{ background: 'conic-gradient(from 0deg, #5964eb, #7a85ef, #404bc2, #7a85ef, #5964eb)' }} 
+                  />
+
+                  {/* Inner Layer - Faster Spin & Offset Colors */}
+                  <div 
+                    className="absolute inset-12 rounded-full blur-[80px] opacity-40 animate-[spin_12s_linear_infinite]"
+                    style={{ background: 'conic-gradient(from 180deg, #404bc2, #5964eb, #7a85ef, #5964eb, #404bc2)' }} 
+                  />
+                </div>
+
+                {/* The Inner Glass Sphere */}
+                <div className="relative z-10 w-64 h-64 md:w-80 md:h-80 rounded-full bg-background/20 backdrop-blur-3xl border border-white/5 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]" />
+
               </div>
             </div>
+            
           </div>
         </div>
       </section>
@@ -126,9 +167,9 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-6 rounded-xl bg-card border border-border hover:border-accent/50 transition-colors">
-              <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                <Cpu className="w-6 h-6 text-accent" />
+            <div className="p-6 rounded-xl bg-card border border-[#5964eb]/30 hover:border-[#5964eb]/50 transition-colors">
+              <div className="w-12 h-12 rounded-lg bg-[#5964eb]/10 flex items-center justify-center mb-4">
+                <Cpu className="w-6 h-6 text-[#5964eb]" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Optimized NLP Engine</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
@@ -136,20 +177,20 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-card border border-border hover:border-accent/50 transition-colors">
-              <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-accent" />
+            <div className="p-6 rounded-xl bg-card border border-[#5964eb]/30 hover:border-[#5964eb]/50 transition-colors">
+              <div className="w-12 h-12 rounded-lg bg-[#5964eb]/10 flex items-center justify-center mb-4">
+                <Shield className="w-6 h-6 text-[#5964eb]" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Privacy as Priority</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 Run natively. Store locally. SentimentScopeAI never trains on your customer feedback. 
-                All analysis happens on your hardware, delivering insights straight to your own JSON files.
+                All analysis happens on your hardware.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-card border border-border hover:border-accent/50 transition-colors">
-              <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                <BarChart3 className="w-6 h-6 text-accent" />
+            <div className="p-6 rounded-xl bg-card border border-[#5964eb]/30 hover:border-[#5964eb]/50 transition-colors">
+              <div className="w-12 h-12 rounded-lg bg-[#5964eb]/10 flex items-center justify-center mb-4">
+                <BarChart3 className="w-6 h-6 text-[#5964eb]" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">Ranked Insights</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
@@ -164,6 +205,8 @@ export default function Home() {
       <section id="quickstart" className="py-20 border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
+            
+            {/* Left Side - Text & Bullets */}
             <div>
               <h2 className="text-3xl font-bold text-foreground mb-4">
                 Simple CLI, Powerful Results
@@ -173,41 +216,161 @@ export default function Home() {
               </p>
               <ul className="space-y-3">
                 <li className="flex items-center gap-3 text-muted-foreground">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#5964eb]" />
                   <span>Hardware-optimized batch processing (via batch_size)</span>
                 </li>
                 <li className="flex items-center gap-3 text-muted-foreground">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#5964eb]" />
                   <span>Pull raw reviews directly via Yelp URL</span>
                 </li>
                 <li className="flex items-center gap-3 text-muted-foreground">
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#5964eb]" />
                   <span>Initialize with your local JSON and business context</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-card rounded-xl border border-border overflow-hidden">
-              <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
-                <div className="flex gap-1.5">
-                  <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/80" />
+            {/* Right Side - Interactive Setup Wizard (Polished Dark Theme) */}
+            <div className="relative w-full rounded-xl border border-white/10 bg-[#050505] shadow-2xl overflow-hidden font-mono text-sm">
+              
+              {/* Fake macOS window header */}
+              <div className="flex items-center justify-between px-4 py-3 bg-[#0a0a0a] border-b border-white/5 z-10 relative">
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-1.5">
+                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                  </div>
+                  <span className="ml-2 text-xs text-muted-foreground font-mono">Instructions</span>
                 </div>
-                <span className="ml-2 text-xs text-muted-foreground font-mono">example.py</span>
+                {/* Minimalist Step Indicator Dots */}
+                <div className="flex gap-1.5">
+                  <div className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${step === 1 ? 'bg-white/80' : 'bg-white/20'}`} />
+                  <div className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${step === 2 ? 'bg-white/80' : 'bg-white/20'}`} />
+                  <div className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${step === 3 ? 'bg-white/80' : 'bg-white/20'}`} />
+                </div>
               </div>
-              <pre className="p-4 text-sm font-mono overflow-x-auto">
-                <code className="text-muted-foreground">
-                  <span className="text-accent">from</span> sentimentscopeai <span className="text-accent">import</span> SentimentScopeAI{"\n\n"}
-                  <span className="text-muted-foreground/60"># Pass a JSON file, company name, and service name</span>{"\n"}
-                  analyzer = SenitmentScopeAI("companyreviews.json", "X", "Y"){"\n\n"}
-                  <span className="text-muted-foreground/60"># Load your reviews from Yelp if needed</span>{"\n"}
-                  analyzer.import_yelp_reviews(<span className="text-green-400">{'"yelp.com/biz/company-service-name"'}</span>){"\n\n"}
-                  <span className="text-muted-foreground/60"># Generate the summary</span>{"\n"}
-                  print(analyzer.generate_summary(batch_size=8)){"\n\n"}
-                </code>
-              </pre>
+
+              {/* The Sliding Carousel Track */}
+              <div className="relative w-full h-[360px] overflow-hidden">
+                <div 
+                  className="flex h-full w-full transition-transform duration-500 ease-in-out"
+                  style={{ transform: `translateX(-${(step - 1) * 100}%)` }}
+                >
+                  
+                  {/* --- SLIDE 1: HARDWARE SELECTION --- */}
+                  <div className="w-full shrink-0 h-full p-6 flex flex-col">
+                    <div className="text-muted-foreground/60 mb-2 text-xs uppercase tracking-wider"># 01. Target Environment</div>
+                    
+                    <div className="space-y-3 mt-4">
+                      <button 
+                        onClick={() => { setHardware('nvidia'); setStep(2); }}
+                        className="w-full text-left p-4 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 transition-all flex justify-between items-center group"
+                      >
+                        <div>
+                          <div className="text-gray-200">NVIDIA GPU (CUDA)</div>
+                          <div className="text-[11px] text-muted-foreground mt-1">Standard CUDA 12.1 installation</div>
+                        </div>
+                        <span className="text-white/40 group-hover:text-white transition-colors transform translate-x-[-5px] group-hover:translate-x-0 duration-300">→</span>
+                      </button>
+
+                      <button 
+                        onClick={() => { setHardware('intel'); setStep(2); }}
+                        className="w-full text-left p-4 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 transition-all flex justify-between items-center group"
+                      >
+                        <div>
+                          <div className="text-gray-200">Intel Arc GPU (XPU)</div>
+                          <div className="text-[11px] text-muted-foreground mt-1">Requires Intel Extension for PyTorch</div>
+                        </div>
+                        <span className="text-white/40 group-hover:text-white transition-colors transform translate-x-[-5px] group-hover:translate-x-0 duration-300">→</span>
+                      </button>
+
+                      <button 
+                        onClick={() => { setHardware('cpu'); setStep(2); }}
+                        className="w-full text-left p-4 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 transition-all flex justify-between items-center group"
+                      >
+                        <div>
+                          <div className="text-gray-400">Other / CPU Only</div>
+                          <div className="text-[11px] text-muted-foreground mt-1">Default PyTorch installation</div>
+                        </div>
+                        <span className="text-white/40 group-hover:text-white transition-colors transform translate-x-[-5px] group-hover:translate-x-0 duration-300">→</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* --- SLIDE 2: INSTALL COMMANDS --- */}
+                  <div className="w-full shrink-0 h-full p-6 flex flex-col">
+                    <div className="text-muted-foreground/60 mb-4 text-xs uppercase tracking-wider"># 02. Install via pip, paste each line sequentially</div>
+                    
+                    {/* Loops through the array and creates a box for each step */}
+                    <div className="mt-2 mb-auto space-y-4 overflow-y-auto pr-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                      {installCommands[hardware].map((cmd, index) => (
+                        <div key={index} className="flex flex-col gap-1.5">
+                          {/* Step Label */}
+                          <div className="text-[10px] text-muted-foreground font-sans lowercase tracking-wider">
+                            {/* Inherited the hidden scrollbar classes here too */}
+                            <pre className="text-gray-300 bg-white/[0.04] border border-white/5 p-4 rounded-lg leading-relaxed text-[11px] sm:text-xs overflow-x-auto whitespace-pre [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                              <code>{cmd}</code>
+                            </pre>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex justify-between items-center mt-6 pt-4 border-t border-white/5">
+                      <button onClick={() => setStep(1)} className="text-xs text-muted-foreground hover:text-white transition-colors">
+                        ← Back
+                      </button>
+                      <button onClick={() => setStep(3)} className="text-xs text-gray-200 hover:text-white transition-colors flex items-center gap-1">
+                        View Starter Code <span>→</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* --- SLIDE 3: STARTER CODE --- */}
+                  <div className="w-full shrink-0 h-full p-6 flex flex-col">
+                    <div className="text-muted-foreground/60 mb-4 text-xs uppercase tracking-wider"># 03. Run SentimentScopeAI in any Python file</div>
+                    
+                    <div className="relative group mt-2 mb-auto">
+                      {/* Copy Button */}
+                      <div className="absolute right-2 bottom-2 z-10">
+                        <button 
+                          onClick={handleCopyCode}
+                          className="px-2 py-1 text-[10px] rounded bg-white/10 hover:bg-white/20 text-gray-300 transition-colors border border-white/10"
+                        >
+                          {copiedCode ? "Copied!" : "Copy"}
+                        </button>
+                      </div>
+
+                      {/* Code Block */}
+                      <div className="bg-white/[0.04] border border-white/5 p-4 rounded-lg">
+                        <pre className="text-[10px] sm:text-[11px] font-mono overflow-x-hidden leading-relaxed">
+                          <code className="text-muted-foreground">
+                            <span className="text-emerald-400">from</span> sentimentscopeai <span className="text-emerald-400">import</span> SentimentScopeAI{"\n\n"}
+                            <span className="text-muted-foreground/50"># Pass a JSON file, company name, and service name</span>{"\n"}
+                            analyzer = SentimentScopeAI(<span className="text-green-400/90">{'"reviews.json"'}</span>, <span className="text-green-400/90">{'"X"'}</span>, <span className="text-green-400/90">{'"Y"'}</span>){"\n\n"}
+                            <span className="text-muted-foreground/50"># Load your reviews from Yelp if needed</span>{"\n"}
+                            analyzer.import_yelp(<span className="text-green-400/90">{'"yelp.com/biz/company"'}</span>){"\n\n"}
+                            <span className="text-muted-foreground/50"># Generate the summary</span>{"\n"}
+                            print(analyzer.generate_summary(batch_size=8))
+                          </code>
+                        </pre>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-between items-center mt-6 pt-4 border-t border-white/5">
+                      <button onClick={() => setStep(2)} className="text-xs text-muted-foreground hover:text-white transition-colors">
+                        ← Back
+                      </button>
+                      <button onClick={() => setStep(1)} className="text-xs text-muted-foreground hover:text-white transition-colors">
+                        Restart ↺
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+
           </div>
         </div>
       </section>
@@ -216,7 +379,6 @@ export default function Home() {
       <section id="exampleuse" className="py-20 border-t border-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          {/* Section Header */}
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-foreground">
               See SentimentScopeAI in Action
@@ -226,20 +388,16 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Video Player Wrapper */}
           <div className="relative max-w-[850px] mx-auto rounded-xl border border-border bg-card shadow-2xl overflow-hidden group">
-            
-            {/* Fake macOS window header */}
             <div className="flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border">
               <div className="flex gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-red-500/80" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
                 <div className="w-3 h-3 rounded-full bg-green-500/80" />
               </div>
-              <span className="ml-2 text-xs text-muted-foreground font-mono">Terminal - Bash</span>
+              <span className="ml-2 text-xs text-muted-foreground font-mono">terminal</span>
             </div>
 
-            {/* The Auto-playing Video */}
             <video 
               ref={videoRef}
               src="/demo.mp4" 
@@ -247,15 +405,13 @@ export default function Home() {
               muted 
               playsInline
               onEnded={handleVideoEnded}
-              /* 2. REMOVED h-auto. ADDED an aspect ratio and object-cover object-left-top */
               className="w-full aspect-[4/3] object-cover object-left-top opacity-90 transition-opacity duration-300 group-hover:opacity-100"
             />
           </div>
-            {/* Notice About Video */}
-            <div className="max-w-[850px] mx-auto mt-3 pl-1">
+          
+          <div className="max-w-[850px] mx-auto mt-3 pl-1">
             <p className="text-xs text-muted-foreground text-left leading-relaxed">
-              <span className="font-semibold">Transparency & Full Disclosure:</span> Recorded on an integrated Intel Arc GPU (XPU) device. Real-time processing speeds will vary based on your local hardware capabilities (e.g., NVIDIA CUDA setups will yield faster speeds). This demonstration processed a curated sample of 50 reviews, and
-              the video was sped-up by 10x (the real process time was 1 minute and 16 seconds). As of now, the hardware acceleration is only supported on Intel and NVIDIA GPUs; support to AMD GPUs or other devices will be added in the future.
+              <span className="font-semibold">Transparency & Full Disclosure:</span> Recorded on an integrated Intel Arc GPU (XPU) device. Real-time processing speeds will vary based on your local hardware capabilities (e.g., NVIDIA CUDA setups will yield faster speeds). This demonstration processed a curated sample of 50 reviews, and the video was sped-up by 10x (the real process time was 1 minute and 16 seconds). As of now, hardware acceleration is only supported on Intel and NVIDIA GPUs; support for AMD GPUs or Apple Silicon will be added in the future.
             </p>
           </div>
         </div>
@@ -274,33 +430,28 @@ export default function Home() {
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 I am a Robotics major specializing in artificial intelligence and natural language processing. SentimentScopeAI was built to give developers a secure, hardware-accelerated CLI alternative to expensive cloud APIs.
               </p>
-              {/* Social Buttons */}
+              
               <div className="flex flex-wrap gap-4">
-                <a href="https://github.com/VigneshT24" target="_blank" rel="noopener noreferrer">
-                  <Button 
-                    size="lg" 
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6"
-                  >
+                <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
+                  <a href="https://github.com/VigneshT24" target="_blank" rel="noopener noreferrer">
                     <Github className="w-4 h-4 mr-2 text-black" />
                     Follow on GitHub
-                  </Button>
-                </a>
-                <a href="https://www.linkedin.com/in/vignesh-thondikulam/" target="_blank" rel="noopener noreferrer">
-                  <Button 
-                    size="lg" 
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6"
-                  >
+                  </a>
+                </Button>
+                
+                <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
+                  <a href="https://www.linkedin.com/in/vignesh-thondikulam/" target="_blank" rel="noopener noreferrer">
                     <Linkedin className="w-4 h-4 mr-2 text-black" />
                     Connect on LinkedIn
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </div>
             </div>
 
             {/* Right Column - Profile Image */}
             <div className="lg:pl-8 flex justify-center lg:justify-end">
               <div className="relative">
-                {/* Glow Effect (Matched to your custom purple/blue) */}
+                {/* Glow Effect */}
                 <div className="absolute -inset-6 bg-[#5964eb]/20 rounded-full blur-3xl opacity-60 pointer-events-none" />
                 
                 <img 
@@ -320,18 +471,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             
-            {/* 1. Left Section (Forces equal width) */}
             <div className="flex-1 flex justify-center md:justify-start">
               <div className="flex items-center gap-2">
-                {/* Optional: You can drop your new mini-icon in here! */}
                 <span className="font-medium text-foreground">SentimentScopeAI</span>
               </div>
             </div>
 
-            {/* 2. Center Section (Navigation) */}
             <div className="flex items-center gap-6 text-sm text-muted-foreground">
               <a href="#launchpage" className="hover:text-foreground transition-colors">Launch Page</a>
-
               <Link href="/legalnotice" className="hover:text-foreground transition-colors">Legal Notice</Link>
               
               <a 
@@ -353,7 +500,6 @@ export default function Home() {
               </a>
             </div>
 
-            {/* 3. Right Section (Forces equal width) */}
             <div className="flex-1 flex justify-center md:justify-end">
               <p className="text-sm text-muted-foreground text-center md:text-right">
                 © 2026 SentimentScopeAI. MIT License.
