@@ -59,7 +59,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-background text-foreground selection:bg-primary/30">
+    <main className="min-h-screen bg-background text-foreground selection:bg-primary/30 overflow-x-hidden">
       
       {/* Navigation */}
       <nav className="border-b border-border">
@@ -99,7 +99,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             
             {/* Left Content */}
-            <div className="text-left">
+            <div className="text-left order-2 lg:order-1">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight tracking-tight text-balance">
                 <span className="text-[#5964eb]">Stop </span>Drowning in Reviews. <span className="text-[#5964eb]">Start </span>Fixing Your Business.
               </h1>
@@ -109,15 +109,15 @@ export default function Home() {
               </p>
 
               {/* CTA Buttons */}
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
+              <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4">
+                <Button asChild size="lg" className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
                   <a href="https://pypi.org/project/sentimentscopeai/" target="_blank" rel="noopener noreferrer">
                     <Package className="w-4 h-4 mr-2" />
                     Install via PyPI
                   </a>
                 </Button>
 
-                <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
+                <Button asChild size="lg" className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
                   <a href="https://github.com/VigneshT24/SentimentScopeAI" target="_blank" rel="noopener noreferrer">
                     <Github className="w-4 h-4 mr-2" />
                     View on GitHub
@@ -127,8 +127,8 @@ export default function Home() {
             </div>
 
             {/* Right Content - The Ambient AI Core (Custom Indigo #5964eb) */}
-            <div className="lg:pl-8 flex justify-center lg:justify-end items-center w-full min-h-[400px] lg:min-h-[500px]">
-              <div className="relative w-96 h-96 md:w-[500px] md:h-[500px] flex items-center justify-center">
+            <div className="flex justify-center items-center w-full min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] order-1 lg:order-2">
+              <div className="relative w-64 h-64 sm:w-96 sm:h-96 md:w-[500px] md:h-[500px] flex items-center justify-center">
                 
                 {/* The Breathing/Pulsating Wrapper */}
                 <div className="absolute inset-0 flex items-center justify-center animate-pulse" style={{ animationDuration: '6s' }}>
@@ -147,7 +147,7 @@ export default function Home() {
                 </div>
 
                 {/* The Inner Glass Sphere */}
-                <div className="relative z-10 w-64 h-64 md:w-80 md:h-80 rounded-full bg-background/20 backdrop-blur-3xl border border-white/5 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]" />
+                <div className="relative z-10 w-44 h-44 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full bg-background/20 backdrop-blur-3xl border border-white/5 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]" />
 
               </div>
             </div>
@@ -253,7 +253,7 @@ export default function Home() {
               </div>
 
               {/* The Sliding Carousel Track */}
-              <div className="relative w-full h-[360px] overflow-hidden">
+              <div className="relative w-full h-[410px] sm:h-[360px] overflow-hidden">
                 <div 
                   className="flex h-full w-full transition-transform duration-500 ease-in-out"
                   style={{ transform: `translateX(-${(step - 1) * 100}%)` }}
@@ -424,8 +424,8 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             
             {/* Left Column - Bio & Links */}
-            <div>
-              <h2 className="text-3xl font-bold text-foreground mb-4">
+            <div className="order-2 lg:order-1 text-left">
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
                 Built by Vignesh Thondikulam
               </h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
@@ -433,14 +433,14 @@ export default function Home() {
               </p>
               
               <div className="flex flex-wrap gap-4">
-                <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
+                <Button asChild size="lg" className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
                   <a href="https://github.com/VigneshT24" target="_blank" rel="noopener noreferrer">
                     <Github className="w-4 h-4 mr-2 text-black" />
                     Follow on GitHub
                   </a>
                 </Button>
                 
-                <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
+                <Button asChild size="lg" className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">
                   <a href="https://www.linkedin.com/in/vignesh-thondikulam/" target="_blank" rel="noopener noreferrer">
                     <Linkedin className="w-4 h-4 mr-2 text-black" />
                     Connect on LinkedIn
@@ -450,15 +450,14 @@ export default function Home() {
             </div>
 
             {/* Right Column - Profile Image */}
-            <div className="lg:pl-8 flex justify-center lg:justify-end">
+            <div className="flex justify-center items-center order-1 lg:order-2">
               <div className="relative">
                 {/* Glow Effect */}
                 <div className="absolute -inset-6 bg-[#5964eb]/20 rounded-full blur-3xl opacity-60 pointer-events-none" />
-                
                 <img 
                   src="/profile.jpeg" 
                   alt="Vignesh Thondikulam" 
-                  className="relative w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-2 border-border shadow-2xl"
+                  className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover rounded-full border-2 border-border shadow-2xl"
                 />
               </div>
             </div>
