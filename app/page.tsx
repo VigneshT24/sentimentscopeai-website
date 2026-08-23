@@ -1,11 +1,11 @@
-"use client";
+  "use client";
 
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { useRef, useState } from 'react';
-import { Package, Github, Shield, BarChart3, Cpu, Linkedin } from "lucide-react"
+  import { Button } from "@/components/ui/button"
+  import Link from "next/link"
+  import { useRef, useState } from 'react';
+  import { Package, Github, Shield, BarChart3, Cpu, Linkedin } from "lucide-react"
 
-export default function Home() {
+  export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const handleVideoEnded = () => {
     setTimeout(() => {
@@ -454,11 +454,14 @@ export default function Home() {
               <div className="relative">
                 {/* Glow Effect */}
                 <div className="absolute -inset-6 bg-[#5964eb]/20 rounded-full blur-3xl opacity-60 pointer-events-none" />
-                <img 
-                  src="/profile.jpeg" 
-                  alt="Vignesh Thondikulam" 
-                  className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 object-cover rounded-full border-2 border-border shadow-2xl"
-                />
+                {/* The Wrapper enforces the circle and the border */}
+                <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full border-2 border-border shadow-2xl overflow-hidden">
+                  <img 
+                    src="/profile2.jpeg" 
+                    alt="Vignesh Thondikulam" 
+                    className="w-full h-full object-cover object-[50%_0%] scale-170"
+                  />
+                </div>
               </div>
             </div>
 
@@ -511,4 +514,4 @@ export default function Home() {
       </footer>
     </main>
   )
-}
+  }
