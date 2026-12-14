@@ -457,9 +457,9 @@
                 {/* The Wrapper enforces the circle and the border */}
                 <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full border-2 border-border shadow-2xl overflow-hidden">
                   <img 
-                    src="/profile2.jpeg" 
+                    src="/profile2.png" 
                     alt="Vignesh Thondikulam" 
-                    className="w-full h-full object-cover object-[50%_0%] scale-170"
+                    className="w-full h-full object-cover object-[30%_0%] scale-120"
                   />
                 </div>
               </div>
